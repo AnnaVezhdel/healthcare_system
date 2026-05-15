@@ -1,15 +1,13 @@
 import * as sdk from "node-appwrite";
 
-export const {
-    PROJECT_ID,
-    API_KEY,
-    DATABASE_ID,
-    PATIENT_TABLE_ID,
-    DOCTOR_TABLE_ID,
-    APPOINTMENT_TABLE_ID,
-    NEXT_PUBLIC_BUCKET_ID: BUCKET_ID,
-    NEXT_PUBLIC_ENDPOINT: ENDPOINT,
-} = process.env;
+export const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT!;
+export const PROJECT_ID = process.env.PROJECT_ID!;
+export const API_KEY = process.env.API_KEY!;
+export const DATABASE_ID = process.env.DATABASE_ID!;
+export const PATIENT_TABLE_ID = process.env.PATIENT_TABLE_ID!;
+export const DOCTOR_TABLE_ID = process.env.DOCTOR_TABLE_ID!;
+export const APPOINTMENT_TABLE_ID = process.env.APPOINTMENT_TABLE_ID!;
+export const BUCKET_ID = process.env.NEXT_PUBLIC_BUCKET_ID!;
 
 const client = new sdk.Client();
 

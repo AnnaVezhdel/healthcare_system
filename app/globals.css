@@ -357,7 +357,19 @@
     @apply dark:text-light-200
     bg-background text-foreground;
   }
-  html {
+  @layer base {
+    * {
+      @apply border-border outline-ring/50;
+    }
+
+    html {
+      @apply h-full font-sans;
+    }
+
+    body {
+      @apply min-h-screen bg-background text-foreground dark:text-light-200;
+    }
+
     html.light {
       color-scheme: light;
     }
@@ -365,13 +377,12 @@
     html.dark {
       color-scheme: dark;
     }
-    @apply font-sans;
   }
 }
 
 /* контейнер */
 .PhoneInput {
-  @apply flex items-center h-10 w-full min-w-0 rounded-lg border border-input bg-transparent bg-input/30 px-2.5 py-2 text-base transition-colors md:text-sm;
+  @apply flex items-center h-10 w-full min-w-0 rounded-lg border border-input bg-transparent bg-input/30 py-2 text-base transition-colors md:text-sm;
 }
 
 /* input всередині */
@@ -398,7 +409,7 @@
 }
 
 .dark .PhoneInputCountry {
-  @apply hover:bg-gray-800;
+  @apply hover:bg-gray-800 m-0 p-2;
 }
 .dark .PhoneInput {
   @apply bg-input/30;
@@ -406,4 +417,15 @@
 
 .dark .PhoneInputInput {
   @apply bg-transparent;
+}
+
+.react-datepicker__input-container input {
+  @apply w-full h-10 rounded-md border border-input bg-input/30 py-2 pl-10 text-sm outline-0;
+}
+
+.react-datepicker__input-container input:focus-within {
+  @apply border-ring ring-3 ring-ring/50;
+}
+.react-datepicker__input-container input[aria-invalid="true"] {
+  @apply border-destructive ring-3 ring-destructive/20;
 }

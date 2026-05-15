@@ -8,6 +8,7 @@ import SubmitButton from "../SubmitButton";
 import { useState } from "react";
 import { userFormValidation } from "@/lib/validation";
 import { useRouter } from "next/navigation";
+import { createUser } from "@/lib/actions/patient.actions";
 
 type FormValues = z.infer<typeof userFormValidation>;
 
@@ -28,14 +29,13 @@ const PatientForm = () => {
   async function onSubmit({ name, email, phone }: FormValues) {
     setIsLoading(true);
     try {
-      //   const userData = {
-      //       name,
-      //       email,
-      //       phone,
-      //   };
-      //   const user =await createUser(userData)
-      //   if(user)
-      //       router.push(`/patients/${user.id}/register`);
+      const userData = {
+        name,
+        email,
+        phone,
+      };
+      const user = await createUser(userData);
+      if (user) router.push(`/patients/${user.$id}/register`);
     } catch (error) {
       console.log(error);
     }

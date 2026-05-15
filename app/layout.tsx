@@ -17,16 +17,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn(
-        "min-h-screen bg-dark-300 font-sans antialiased",
-        "font-sans",
-        geist.variable,
-      )}
-    >
-      <body className="min-h-full flex flex-col">
+    <html lang="en" suppressHydrationWarning className={geist.variable}>
+      <body className="flex flex-col">
         {" "}
         <ThemeProvider
           attribute="class"
