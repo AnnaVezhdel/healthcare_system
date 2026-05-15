@@ -3,8 +3,10 @@ import Image from "next/image";
 import { getUser } from "@/lib/actions/patient.actions";
 import React from "react";
 
-const Register = async ({ params: { userId } }: SearchParamProps) => {
-  const user = await getUser(userId);
+export const dynamic = "force-dynamic";
+
+const Register = async ({ params }: { params: { userId: string } }) => {
+  const user = await getUser(params.userId);
 
   return (
     <div className="flex h-screen max-h-screen">
@@ -17,6 +19,7 @@ const Register = async ({ params: { userId } }: SearchParamProps) => {
             alt="patient"
             className="mb-12 h-10 w-fit"
           />
+
           <RegisterForm user={user} />
 
           <div className="text-14-regular mt-20 flex justify-between">
@@ -26,6 +29,7 @@ const Register = async ({ params: { userId } }: SearchParamProps) => {
           </div>
         </div>
       </section>
+
       <div className="flex-1">
         <Image
           src="/assets/images/register-img.png"
